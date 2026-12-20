@@ -1,0 +1,20 @@
+CREATE DATABASE vehicle_management;
+USE vehicle_management;
+
+CREATE TABLE vehicle (
+    vehicleId INT PRIMARY KEY,
+    vehicleType VARCHAR(20) NOT NULL,
+
+    vehicleBrand VARCHAR(50),
+    vehicleColour VARCHAR(30),
+    vehiclePrice DOUBLE,
+    fuelType VARCHAR(20),
+
+    carModel VARCHAR(50),
+    numberOfDoors INT,
+
+    bikeModel VARCHAR(50),
+    engineCC INT
+);
+
+select * from vehicle;
