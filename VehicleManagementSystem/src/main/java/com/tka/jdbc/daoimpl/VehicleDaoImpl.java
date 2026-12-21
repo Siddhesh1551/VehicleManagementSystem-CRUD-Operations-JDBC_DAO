@@ -60,7 +60,7 @@ public class VehicleDaoImpl implements VehicleDao {
 	private void closeConnection() {
 		try {
 			if (statement != null)
-				statement.close();
+				statement.close();	
 			if (resultSet != null)
 				resultSet.close();
 			if (connection != null)
@@ -70,7 +70,7 @@ public class VehicleDaoImpl implements VehicleDao {
 		} catch (SQLException e) {
 			System.out.println(e);
 		} catch (NullPointerException e) {
-			System.out.println(e);
+			System.out.println(e);		
 		}
 	}
 
@@ -144,6 +144,8 @@ public class VehicleDaoImpl implements VehicleDao {
 			} finally {
 				closeConnection();
 			}
+		} else {
+		    System.out.println("Invalid vehicle type. Only Car and Bike are supported.");
 		}
 	}
 
@@ -194,7 +196,7 @@ public class VehicleDaoImpl implements VehicleDao {
 	@Override
 	public List<Vehicle> getAllVehicles() {
 		List<Vehicle> vehicleList = new ArrayList<>();
-	    String query = "SELECT * FROM vehicle";
+		String query = "SELECT * FROM vehicle";
 	    try {
 	        openConnection();
 	        preparedStatement = connection.prepareStatement(query);
